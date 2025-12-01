@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function parseURL(url) {
+        let scheme = "";
+        let host = "";
+        let port = "";
+        let path = "";
+        let query = "";
+        let hash = "";
+
+        // 解析协议
+        const schemeEndIndex = url.indexOf("://");
+        if (schemeEndIndex !== -1) {
+          scheme = url.substring(0, schemeEndIndex);
+          url = url.substring(schemeEndIndex + 3);
+        }
+
+        // 解析主机名和端口号
+        const hostEndIndex = url.indexOf("/");
+        const queryStartIndex = url.indexOf("?");
+        const hashStartIndex = url.indexOf("#");
+
+        // 确定主机名的结束位置
+        let hostEnd =
+          hostEndIndex !== -1
+            ? hostEndIndex
+            : queryStartIndex !== -1
+            ? queryStartIndex
+            : hashStartIndex !== -1
+            ? hashStartIndex
+            : url.length;
+        host = url.substring(0, hostEnd);
+
+        // 解析端口号
+        const portIndex = host.indexOf(":");
+        if (portIndex !== -1) {
+          port = host.substring(portIndex + 1);
+          host = host.substring(0, portIndex);
+        }
+
+        // 解析路径、查询参数和哈希值
+        let remainingPart = url.substring(hostEnd);
+        const queryStart = remainingPart.indexOf("?");
+        const hashStart = remainingPart.indexOf("#");
+
+        // 解析路径
+        if (hostEndIndex !== -1) {
+          let pathEnd =
+            queryStart !== -1
+              ? queryStart
+              : hashStart !== -1
+              ? hashStart
+              : remainingPart.length;
+          path = remainingPart.substring(0, pathEnd);
+        }
+
+        // 解析查询参数
+        if (queryStart !== -1) {
+          let queryPart = remainingPart.substring(queryStart + 1);
+          const hashInQueryStart = queryPart.indexOf("#");
+          query = hashInQueryStart !== -1 ? queryPart.substring(0, hashInQueryStart) : queryPart;
+        }
+
+        // 解析哈希值
+        if (hashStart !== -1) {
+          hash = remainingPart.substring(hashStart + 1);
+        }
+
+        return {
+          scheme,
+          host,
+          port,
+          path,
+          query,
+          hash,
+        };
+      }
+      const url =
+        "https://www.example.com:8080/path/to/resource?key1=value1&key2=value2#section1";
+      const parsedUrl = parseURL(url);
+      console.log(parsedUrl);
+    </script>
+  </body>
+</html>

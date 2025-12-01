@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function loadImage(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+
+          img.onload = () => {
+            console.log("图片请求成功");
+            resolve(img);
+          };
+
+          img.onerror = (error) => {
+            console.error("请求失败");
+            reject(error);
+          };
+
+          img.src = url;
+        });
+      }
+
+      // 使用示例
+      loadImage(
+        "https://assets.msn.cn/weathermapdata/1/static/weather/Icons/taskbar_v10/Condition_Card/ClearNightV3.svg"
+      )
+        .then((img) => {
+          // 图片加载成功后的操作，比如将图片添加到DOM中
+          document.body.appendChild(img);
+        })
+        .catch((error) => {
+          // 图片加载失败后的操作
+          console.error("Error loading image:", error);
+        });
+    </script>
+  </body>
+</html>

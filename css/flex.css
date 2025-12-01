@@ -1,0 +1,33 @@
+/* 设置外层容器 */
+.outer {
+  min-width: 300px; /* 防止布局在过小宽度下变形 */
+}
+
+/* 中间内容包裹层，先占据整行 */
+.center-wrap {
+  float: left;
+  width: 100%;
+}
+
+/* 中间内容区域，通过左右外边距为左右侧栏留出空间 */
+.center {
+  margin-left: 200px;
+  margin-right: 150px;
+  background-color: #f0f0f0;
+}
+
+/* 左侧栏，向左浮动，通过负外边距移动到合适位置 */
+.left {
+  float: left;
+  width: 200px;
+  margin-left: -100%;
+  background-color: #ccc;
+}
+
+/* 右侧栏，向左浮动，通过负外边距移动到合适位置 */
+.right {
+  float: left;
+  width: 150px;
+  margin-left: -150px;
+  background-color: #ccc;
+}

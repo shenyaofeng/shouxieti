@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Promise.myAll = function (arr) {
+        let res, rej;
+        const p = new Promise((resolve, reject) => {
+          res = resolve;
+          rej = reject;
+          const result = [];
+          let index = 0;
+          for (item of arr) {
+            let i = index;
+            index++;
+            Promise.resolve(item).then((data) => {
+              result[i] = data;
+              index--;
+              if (index === 0) {
+                res(result);
+              }
+            }, rej);
+          }
+          if (index === 0) {
+            return res([]);
+          }
+        });
+        return p;
+      };
+
+      const p1 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve(1);
+        }, 1000);
+      });
+      const p2 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve(1);
+        }, 2000);
+      });
+      Promise.myAll([p1, p2])
+        .then((data) => {
+          console.log(data);
+        })
+        .catch((data) => {
+          console.log(data);
+        });
+    </script>
+  </body>
+</html>

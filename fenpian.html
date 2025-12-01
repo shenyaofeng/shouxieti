@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <ul id="data-list"></ul>
+    <script>
+      // 模拟后端返回的大量数据
+      const largeData = Array.from(
+        { length: 1000000 },
+        (_, index) => `Item ${index + 1}`
+      );
+
+      // 每个分片的大小
+      const chunkSize = 100;
+      const listElement = document.getElementById("data-list");
+      let currentIndex = 0;
+
+      function renderChunk() {
+        // 计算本次要渲染的数据分片
+        const chunk = largeData.slice(currentIndex, currentIndex + chunkSize);
+        const fragment = document.createDocumentFragment();
+
+        // 为每个数据项创建一个 <li> 元素
+        chunk.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          fragment.appendChild(li);
+        });
+
+        // 将本次分片的数据添加到列表中
+        listElement.appendChild(fragment);
+
+        // 更新当前索引
+        currentIndex += chunkSize;
+
+        // 如果还有数据未渲染，继续请求下一帧渲染
+        if (currentIndex < largeData.length) {
+          requestAnimationFrame(renderChunk);
+        }
+      }
+
+      // 开始分片渲染
+      renderChunk();
+    </script>
+  </body>
+</html>

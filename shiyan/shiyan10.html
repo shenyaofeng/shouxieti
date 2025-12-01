@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var A = { n: 4399 };
+      var B = function () {
+        this.n = 9999;
+      };
+      var C = function () {
+        var n = 8888;
+      };
+      B.prototype = A;
+      C.prototype = A;
+
+      var b = new B();
+      var c = new C();
+      A.n++;
+      var d = new C();
+      console.log(b.n);
+      console.log(c.n);
+      console.log(d.n);
+      for (var i = 1; i <= 3; i++) {
+        setTimeout(function () {
+          console.log(i); // ?
+        }, 0);
+      }
+      function Fn() {}
+
+      Fn.prototype.add = function () {
+        this.count++;
+        console.log("this.count: ${this.count}");
+      };
+      Fn.prototype.count = 0;
+      console.log(Fn.prototype);
+      let fn1 = new Fn();
+      fn1.add(); // this.count: ?
+      fn1.add(); // this.count: ?
+      let fn2 = new Fn();
+      fn2.add(); // this.count: ?
+
+      // function fn1() {
+      //   console.log(v1); // ?
+      //   console.log(v2); // ?
+      // }
+
+      // function fn2() {
+      //   var v1 = 1;
+      //   var v2 = 2;
+      //   fn1();
+      // }
+
+      // var v1 = 0;
+
+      // fn2();
+
+      const promise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          reject();
+        }, 500);
+      });
+
+      promise
+        .then(() => {
+          console.log(1);
+        })
+        .catch(() => {
+          console.log(2);
+          throw new Error("error");
+        })
+        .then(() => {
+          console.log(3);
+        })
+        .catch(() => {
+          console.log(4);
+        });
+    </script>
+  </body>
+</html>

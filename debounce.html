@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="text" class="input">
+  <script>
+    // function print(){
+    //   console.log(this.value);
+    // }
+    // const input = document.querySelector('input')
+    // input.addEventListener('input',debounce(print,1000));
+    // function debounce(fn,t){
+    //   let timer;
+    //   return function(){
+    //     let context = this,args = arguments;
+    //     if(timer) clearTimeout(timer);
+    //     timer = setTimeout(function(){
+    //       fn.apply(context, args);
+    //     },t)
+    //   }
+    // }
+    function print(){
+      console.log(this.value)
+    }
+
+    const input = document.querySelector('input')
+    input.addEventListener('input',debounce(print,1000))
+
+    function debounce(fn,t){
+      let timer;
+      return function(){
+        let context = this,args = arguments;
+        if(timer){
+          clearTimeout(timer);
+        }
+        timer = setTimeout(function(){
+          fn.apply(context,args)
+        },t)
+      }
+    }
+  </script>
+</body>
+</html>

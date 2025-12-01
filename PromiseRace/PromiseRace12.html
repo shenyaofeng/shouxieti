@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Promise.myRace = function (arr) {
+        return new Promise((resolve, reject) => {
+          if (arr.length === 0) {
+            return;
+          }
+          for (let i = 0; i < arr.length; i++) {
+            Promise.resolve(arr[i])
+              .then((data) => {
+                resolve(data);
+              })
+              .catch((error) => {
+                reject(error);
+              });
+          }
+        });
+      };
+
+      const p1 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve("p1");
+        }, 1000);
+      });
+
+      const p2 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve("p2");
+        }, 1010);
+      });
+
+      Promise.myRace([p1,p2]).then((data)=>{
+        console.log(data)
+      })
+    </script>
+  </body>
+</html>

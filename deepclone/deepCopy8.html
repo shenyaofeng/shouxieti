@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function deepCopy(value){
+      let cache = new Map();
+      function _deepCopy(value){
+        if(value === null ||typeof value !== 'object'){
+          return value
+        }
+        if(cache.has(value)){
+          return cache.get(value)
+        }
+        const newObj = Array.isArray(value)? [] : {};
+        cache.set(value,newObj)
+        for(const key in value){
+          if(value.hasOwnProperty(key)){
+            newObj[key] = _deepCopy(value[key])
+          }
+        }
+        return newObj;
+      }
+      return _deepCopy(value)
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function uniqueObjects(arr, key) {
+        const seen = new Set();
+        return arr.filter((obj) => {
+          const str = JSON.stringify(obj); // 将对象转为字符串
+          if (!seen.has(str)) {
+            seen.add(str);
+            return true;
+          }
+          return false;
+        });
+      }
+
+      // 示例
+      const arr = [
+        { id: 1, name: "a" },
+        { id: 2, name: "b" },
+        { id: 1, name: "a" },
+      ];
+      console.log(uniqueObjects(arr)); // 去重后的数组
+    </script>
+  </body>
+</html>

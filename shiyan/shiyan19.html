@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function findMostFrequent(arr) {
+        // 处理边界情况
+        if (!Array.isArray(arr) || arr.length === 0) {
+          return { string: null, count: 0 };
+        }
+
+        // 创建一个计数器对象
+        const counter = {};
+
+        // 遍历数组，统计每个字符串出现的次数
+        for (const str of arr) {
+          // 确保只处理字符串类型
+          if (typeof str === "string") {
+            counter[str] = (counter[str] || 0) + 1;
+          }
+        }
+
+        // 找出出现次数最多的字符串
+        let maxString = null;
+        let maxCount = 0;
+
+        for (const str in counter) {
+          if (counter[str] > maxCount) {
+            maxCount = counter[str];
+            maxString = str;
+          }
+        }
+
+        return { string: maxString, count: maxCount };
+      }
+
+      // 测试用例
+      const testCases = [
+        ["apple", "banana", "apple", "orange", "apple"],
+        ["a", "b", "c", "b", "b", "a"],
+        [],
+        ["test"],
+        ["hello", 123, "world", "hello"], // 过滤非字符串类型
+      ];
+
+      // 执行测试
+      testCases.forEach((testCase, index) => {
+        const result = findMostFrequent(testCase);
+        console.log(`测试用例 ${index + 1}:`);
+        console.log(`输入: [${testCase.join(", ")}]`);
+        console.log(
+          `结果: 出现最多的是 "${result.string}", 共 ${result.count} 次`
+        );
+        console.log("---");
+      });
+    </script>
+  </body>
+</html>

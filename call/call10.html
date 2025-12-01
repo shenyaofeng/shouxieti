@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Function.prototype.myCall = function (ctx, ...arr) {
+        ctx = ctx === undefined || ctx === null ? globalThis : Object(ctx);
+        let key = Symbol();
+        Object.defineProperty(ctx, key, {
+          value: this,
+          enumerable: false,
+          configurable: true,
+        });
+        const result = ctx[key](...arr);
+        delete ctx[key];
+        return result;
+      };
+      function test(a, b, c) {
+        console.log(this, a, b, c);
+      }
+
+      test.myCall("syf", 1, 2, 3);
+    </script>
+  </body>
+</html>

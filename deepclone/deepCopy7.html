@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function deepClone() {
+        const cache = new WeakMap();
+        function _deepClone(obj) {
+          if (obj === null || typeof obj !== "object") {
+            return obj;
+          }
+          if (cache.has(obj)) {
+            return cache.get(obj);
+          }
+          const newObj = Array.isArray(obj) ? [] : {};
+          cache.set(obj, newObj);
+          for (const key in obj) {
+            if (obj.hasOwnproperty(key)) {
+              newObj[key] = _deepClone(obj[key]);
+            }
+          }
+        }
+        return _deepClone(obj);
+      }
+      const obj = {
+        a: [1, 2, 3, 4],
+        b: 2,
+      };
+      obj.a.push(obj);
+      const newObj = deepClone(obj);
+      console.log(newObj);
+    </script>
+  </body>
+</html>

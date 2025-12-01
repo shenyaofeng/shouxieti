@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Function.prototype.myBind = function (ctx, ...arr) {
+        const fn = this; // 保存原函数（this 指向调用 myBind 的函数）
+        return function A() {
+          // 收集调用绑定函数时传入的参数（剩余参数）
+          const restArgs = Array.from(arguments);
+          // 合并绑定阶段的参数和调用阶段的参数
+          const allArgs = arr.concat(restArgs);
+
+          // 判断是否通过 new 调用绑定函数（构造函数场景）
+          if (this instanceof A) {
+            return new fn(...allArgs); // 作为构造函数时，this 指向实例，使用 new 调用原函数
+          } else {
+            return fn.call(ctx, ...allArgs); // 普通调用时，绑定 ctx 并传参
+          }
+        };
+      };
+
+      function test(a, b) {
+        console.log(this, a, b);
+      }
+
+      const fc1 = test.myBind("syf", 1);
+      fc1(2);
+      new fc1(2);
+
+      function Foo(age) {
+        this.age = age;
+        console.log("this:", this);
+      }
+
+      // 用 MyBind 绑定 this 为 {name: '绑定的对象'}
+      const BoundFoo = Foo.bind({ name: "绑定的对象" });
+      BoundFoo(18);
+      new BoundFoo(18);
+    </script>
+  </body>
+</html>

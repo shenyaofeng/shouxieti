@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    class EventEmitter{
+      constructor(){
+        this.events = {}
+      }
+      //订阅
+      on(eventName,listener){
+        if(!this.events[eventName]){
+          this.events[eventName] = []
+        }
+        this.events[eventName].push(listener)
+      }
+      //取消订阅事件
+      off(eventName,listener){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName] = this.events[eventName].filter(l => l !== listener)
+      }
+      //发布订阅事件；
+      emit(eventName,...args){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName].forEach(listener => listener(...args))
+      }
+    }
+
+    const hhh = new EventEmitter()
+
+    //订阅
+    hhh.on('message',(msg)=>{
+      console.log(`message:${msg}`)
+    })
+    //发布
+    hhh.emit('message',"你好")
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const a = {
+        a: 1,
+        b: {
+          c: 2,
+          d: {
+            e: 3,
+          },
+        },
+      };
+      function deepCopy(obj) {
+        const cache = new Map
+        function _deepCopy(obj) {
+          if (obj === null || typeof obj !== "object") {
+            return obj;
+          }
+          if(cache.has(obj)){
+            return cache.get(obj)
+          }
+          const newObj = Array.isArray(obj) ? [] : {};
+          cache.set(obj,newObj)
+          for (const key in obj) {
+            newObj[key] = deepCopy(obj[key]);
+          }
+          return newObj;
+        }
+        return _deepCopy(obj);
+      }
+
+      const b = deepCopy(a);
+      a.a = 2;
+      console.log(b);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    class EventEmitter{
+      constructor(){
+        //存储事件和u敌营的订阅者列表
+        this.events = {}
+      }
+      //订阅事件
+      on(eventName,listener){
+        if(!this.events[eventName]){
+          this.events[eventName] = []
+        }
+        this.events[eventName].push(listener)
+      }
+      //取消订阅事件
+      off(eventName,listener){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName] = this.events[eventName].filter(l => l !== listener)
+      }
+      //发布订阅事件
+      emit(eventName,...args){
+        if(!this.events[eventName]){
+          return;
+        }
+        this.events[eventName].forEach(listener => listener(...args))
+      }
+    }
+    const eventEmitter = new EventEmitter()
+// 定义一个函数作为事件监听器
+  function messageListener(msg) {
+    console.log(`message:${msg}`)
+  }
+ 
+  // 订阅 'message' 事件
+  hhh.on('message', messageListener)
+ 
+  // 发布 'message' 事件，应该能看到控制台输出 "message:你好"
+  hhh.emit('message', "你好")
+ 
+  // 取消订阅 'message' 事件
+  hhh.off('message', messageListener)
+ 
+  // 再次发布 'message' 事件，这次不应该看到任何输出，因为监听器已经被移除
+  hhh.emit('message', "再见")
+  </script>
+</body>
+</html>

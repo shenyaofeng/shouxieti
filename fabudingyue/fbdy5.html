@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class EventEmitter {
+        constructor() {
+          this.events = {};
+        }
+
+        on(eventName, listener) {
+          if (!this.events[eventName]) {
+            this.events[eventName] = [];
+          }
+          this.events[eventName].push(listener);
+        }
+
+        off(eventName, listener) {
+          if (!this.events[eventName]) {
+            return;
+          }
+          this.events[eventName] = this.events[eventName].filter(
+            (l) => l !== listener
+          );
+        }
+
+        emit(eventName, ...args) {
+          if (!this.events[eventName]) {
+            return;
+          }
+          this.events[eventName].forEach((listener) => listener(...args));
+        }
+      }
+
+      const eventEmitter = new EventEmitter();
+      function message(msg) {
+        console.log(msg);
+      }
+      function message1(msg) {
+        console.log(msg);
+      }
+
+      eventEmitter.on("message", message);
+      eventEmitter.on("message", message1);
+      eventEmitter.emit("message", "你好");
+
+      eventEmitter.off("message", message);
+      eventEmitter.emit("message", "你好");
+    </script>
+  </body>
+</html>

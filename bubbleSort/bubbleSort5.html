@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function buBBleSort(nums) {
+        for (let i = 0; i < nums.length - 1; i++) {
+          let swapped = false;
+          for (let j = i; j < nums.length - i - 1; j++) {
+            if (nums[j] > nums[j + 1]) {
+              [nums[j], nums[j + 1]] = [nums[j + 1], nums[j]];
+              swapped = true;
+            }
+          }
+          if (!swapped) {
+            break;
+          }
+        }
+        return nums;
+      }
+      console.log(
+        buBBleSort([
+          5,
+          12,
+          3,
+          451,
+          24,
+          12,
+          12,
+          312,
+          3,
+          123,
+          123,
+          1,
+          25,
+          346,
+          356,
+          45,
+          7568,
+          6,
+          ,
+          212,
+          31,
+          2,
+        ])
+      );
+    </script>
+  </body>
+</html>

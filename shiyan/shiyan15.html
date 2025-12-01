@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // function foo() {
+      //   var i = 0;
+      //   return function () {
+      //     console.log(i++);
+      //   };
+      // }
+      // var f1 = foo(),f2 = foo();
+      // f1();
+      // f1();
+      // f2();
+      // var obj = {},arr = [];
+      // for (var i = 0; i < 3; i++) {
+      //   obj.a = i;
+      //   arr.push(obj);
+      // }
+      // console.log(arr);
+
+      // function isValid(s) {
+      //   const stack = [];
+      //   const mapping = {
+      //     ')': '(',
+      //     '}': '{',
+      //     ']': '['
+      //   };
+
+      //   for (let char of s) {
+      //     if (Object.values(mapping).includes(char)) {
+      //       // 遇到左括号，压入栈中
+      //       stack.push(char);
+      //     } else if (Object.keys(mapping).includes(char)) {
+      //       // 遇到右括号，检查栈顶元素
+      //       if (stack.length === 0 || stack.pop() !== mapping[char]) {
+      //         return false;
+      //       }
+      //     }
+      //   }
+      //   // 遍历结束后，栈为空则有效
+      //   return stack.length === 0;
+      // }
+
+      // console.log(isValid("((((()))))"));
+      // function A(){ this.a = 1}
+      // new A()
+      // let a = [1, 2, 3];
+      // let b = a;
+      // a = [1, 2, 3, 4];
+      // console.log(b);
+      // function foo() {
+      //   var i = 0;
+      //   return function () {
+      //     console.log(i++);
+      //   };
+      // }
+      // var f1 = foo(),
+      //   f2 = foo();
+      // f1();
+      // 0;
+      // f1();
+      // 1;
+      // f2();
+      // 1
+      (function () {
+        var a = b = 5;
+      })();
+      console.log(b);
+      console.log(a);
+      
+    </script>
+  </body>
+</html>

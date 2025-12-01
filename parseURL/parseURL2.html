@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function parseURL(url) {
+        let protocol = "",
+          domain = "",
+          port = "",
+          path = "",
+          query = "",
+          fragment = "";
+        const protocolEnd = url.indexOf("://");
+        if (protocolEnd !== -1) {
+          protocol = url.substring(0, protocolEnd);
+          url = url.substring(protocolEnd + 3);
+        }
+
+        const fragmentStart = url.indexOf("#");
+        if (fragmentStart !== -1) {
+          fragment = url.substring(fragmentStart + 1);
+          url = url.substring(0, fragmentStart);
+        }
+
+        const queryStart = url.indexOf("?");
+        if (queryStart !== -1) {
+          query = url.substring(queryStart + 1);
+          url = url.substring(0, queryStart);
+        }
+
+        const pathStart = url.indexOf("/");
+        if (pathStart !== -1) {
+          path = url.substring(pathStart + 1);
+          url = url.substring(0, pathStart);
+        }
+        const portStart = url.indexOf(":");
+        if (port !== -1) {
+          port = url.substring(portStart + 1);
+          domain = url.substring(0, portStart);
+        }else{
+          domain = url
+        }
+
+        return {
+          protocol,
+          domain,
+          port,
+          path,
+          query,
+          fragment
+        }
+      }
+      console.log(
+        parseURL("http://www.syf.com:8080/path/index.html?age=20#section")
+      );
+    </script>
+  </body>
+</html>

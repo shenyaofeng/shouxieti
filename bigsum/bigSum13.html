@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function bigSum(str1, str2) {
+        const result = [];
+        str1 = str1.split("");
+        str2 = str2.split("");
+        let add = 0,
+          m = str1.length - 1,
+          n = str2.length - 1;
+        while (add !== 0 || m >= 0 || n >= 0) {
+          let x = str1[m] ? str1[m] - 0: 0;
+          let y = str2[n] ? str2[n] - 0: 0;
+          result.unshift((add + x + y)%10)
+          add = Math.floor((add + x + y)/10)
+          m--;
+          n--;
+        }
+        return result.join('')
+      }
+      console.log(bigSum('555','555'))
+    </script>
+  </body>
+</html>

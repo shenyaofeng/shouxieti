@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function sleep(ms) {
+        // 确保睡眠时间不会超过 500 毫秒
+        const maxSleepTime = 500;
+        const timeToSleep = Math.min(ms, maxSleepTime);
+
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve();
+          }, timeToSleep);
+        });
+      }
+
+      // 使用示例
+      sleep(300).then(() => {
+        console.log("Slept for 300 milliseconds");
+      });
+
+      sleep(600).then(() => {
+        console.log("Slept for 500 milliseconds, as 600 was clamped to 500");
+      });
+    </script>
+  </body>
+</html>

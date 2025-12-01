@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    const a = function (str) {
+      let max = 0;
+      for(let i =0;i<str.length;i++){
+        let num = "";
+        let j = i;
+        while(!Number.isNaN(+str[j])){
+          num += str[j]
+          console.log(num)
+          j++
+        }
+
+        max = Math.max(max,+num)
+      }
+
+      console.log(max)
+    }
+    a("233e34kgdsdsdx93k250k283k40k523kx495k28k39o04y20e304")
+
+    function find (str) {
+      const matches = str.match(/\d+/g)
+      console.log(matches)
+      if(!matches){
+        return 0
+      }
+
+      return Math.max(...matches.map(Number))
+    }
+    console.log(find("233e34kgdsdsdx93k250k283k40k523kx495k28k39o04y20e304"));
+
+  </script>
+</body>
+</html>

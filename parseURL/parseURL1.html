@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function parseURL(url) {
+        let protocol = "",
+          domain = "",
+          port = "",
+          path = "",
+          query = "",
+          fragment = "";
+        const protocolEndIndex = url.indexOf("://");
+        protocol = url.substring(0, protocolEndIndex);
+        url = url.substring(protocolEndIndex + 3);
+
+        const domainAndPortEndIndex = url.indexOf("/");
+        const queryStartIndex = url.indexOf("?");
+        const fragmentStartIndex = url.indexOf("#");
+
+        let domainPortEndIndex =
+          domainAndPortEndIndex !== -1
+            ? domainAndPortEndIndex
+            : queryStartIndex !== -1
+            ? queryStartIndex
+            : fragmentStartIndex !== -1
+            ? fragmentStartIndex
+            : url.length;
+        let domainPort = url.substring(0, domainPortEndIndex);
+
+        const portEndIndex = domainPort.indexOf(":");
+        if (portEndIndex !== -1) {
+          port = domainPort.substring(portEndIndex + 1);
+          domain = domainPort.substring(0, portEndIndex);
+        }
+
+        let remainPart = url.substring(domainAndPortEndIndex);
+        const queryStart = remainPart.indexOf("?");
+        const fragmentStart = remainPart.indexOf("#");
+        if (domainPortEndIndex !== -1) {
+          let pathEndIndex =
+            queryStart !== -1
+              ? queryStart
+              : fragmentStart !== -1
+              ? fragmentStart
+              : remainPart.length;
+          path = remainPart.substring(0, pathEndIndex);
+        }
+
+        if (queryStart !== -1) {
+          let queryEndIndex =
+            fragmentStart !== -1 ? fragmentStart : remainPart.length;
+          query = remainPart.substring(queryStart + 1, queryEndIndex);
+          if (fragmentStart !== -1) {
+            fragment = remainPart.substring(queryEndIndex + 1);
+          }
+        }
+
+        return {
+          protocol,
+          domain,
+          port,
+          path,
+          query,
+          fragment,
+        };
+      }
+      const url = "https://www.syf.com:8000/path?key=value#section";
+      console.log(parseURL(url));
+      // const str = 'helloWord'
+      // console.log(str.substring(5));
+    </script>
+  </body>
+</html>

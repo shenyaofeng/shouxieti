@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function quickSort (arr) {
+      if(arr.length <= 1){
+        return arr
+      }
+      
+      const povit = arr[0];
+      
+      const big = [];
+      const small = [];
+      const equal = [];
+      for(let i = 0;i < arr.length;i++){
+        if(arr[i] > povit){
+          big.push(arr[i])
+        }else if(arr[i] < povit){
+          small.push(arr[i])
+        }else{
+          equal.push(arr[i])
+        }
+      }
+      return [...quickSort(small),...equal,...quickSort(big)]
+    }
+
+   
+    console.log(quickSort([5,2,34,12,4,5,236,6,4,3,7,8]))
+  </script>
+</body>
+</html>

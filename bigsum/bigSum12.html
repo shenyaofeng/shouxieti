@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function bigSum(a, b) {
+        a = a.split("");
+        b = b.split("");
+        let arr = [],
+          m = a.length -1,
+          n = b.length -1,
+          add = 0;
+        while (add !== 0 || m >= 0 || n >= 0) {
+          let x = a[m] ? a[m] - 0 : 0;
+          let y = b[n] ? b[n] - 0 : 0;
+          arr.unshift((x+y+add)%10)
+          add = Math.floor((x+y+add)/10)
+          m--;
+          n--;
+        }
+        return arr.join('');
+      }
+      console.log(bigSum('123','456'))
+    </script>
+  </body>
+</html>

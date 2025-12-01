@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function bubbleSort(arr) {
+      const len = arr.length;
+      // 外层循环控制排序的轮数
+      for (let i = 0; i < len - 1; i++) {
+        let swapped = false;
+        // 内层循环进行相邻元素的比较和交换
+        for (let j = 0; j < len - 1 - i; j++) {
+          if (arr[j] > arr[j + 1]) {
+            // 使用解构赋值交换相邻元素
+            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            swapped = true;
+          }
+        }
+        // 如果没有发生交换，说明数组已经有序，提前退出循环
+        if (!swapped) {
+          break;
+        }
+      }
+      return arr;
+    }
+    console.log(bubbleSort([-12,10,23,425,645,123,-8765]))
+  </script>
+</body>
+</html>

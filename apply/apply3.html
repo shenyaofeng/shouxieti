@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    Function.prototype.MyApply = function (ctx,arr){
+      ctx = ctx === null || ctx === undefined ? globalThis : Object(ctx)
+      const fnSymbol = Symbol("temp");
+
+      Object.defineProperty(ctx, fnSymbol, {
+          enumerable: false,
+          value: this,
+        });
+
+      let result;
+      if(!arr){
+        result = ctx[fnSymbol]();
+      }else{
+        result = ctx[fnSymbol](...arr);
+      }
+
+      delete ctx[fnSymbol];
+      return result;
+    }
+    function person (a,b,c,d){
+      console.log(this.name);
+      console.log(a,b,c,d);
+    }
+    let syf = {name : "syf"};
+    let hhh = person.MyApply(syf,[1,2,3,4])
+    console.log(hhh)
+  </script>
+</body>
+</html>

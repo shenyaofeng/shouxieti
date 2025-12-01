@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function bigSum(a, b) {
+        let res = "";
+        a = a.split("");
+        b = b.split("");
+        let add = 0;
+        while (add || a.length || b.length) {
+          add += ~~a.pop() + ~~b.pop();
+          res = (add % 10) + res;
+          add = Math.floor(add / 10);
+        }
+        return res.replace(/^0+/, "");
+      }
+      console.log(bigSum("11111111", "222222"));
+    </script>
+  </body>
+</html>

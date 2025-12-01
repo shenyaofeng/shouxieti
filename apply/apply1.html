@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+      Function.prototype.Myapply = function (ctx, arr) {
+        ctx = ctx === null || ctx === undefined ? globalThis : Object(ctx);
+        const fnSymbol = Symbol("temp");
+
+        // 将当前函数（this）赋值给 ctx 的一个临时属性
+        Object.defineProperty(ctx, fnSymbol, {
+          enumerable: false,
+          value: this,
+        });
+
+        // 如果没有提供参数数组，则直接调用函数
+        let result;
+        if (!arr) {
+          result = ctx[fnSymbol]();
+        } else {
+          // 使用扩展运算符将数组元素作为参数传递给函数
+          result = ctx[fnSymbol](...arr);
+        }
+
+        // 删除临时属性
+        delete ctx[fnSymbol];
+
+        return result;
+      };
+      function person(a, b, c, d) {
+        return {
+          name: this.name,
+          a,
+          b,
+          c,
+          d,
+        };
+      }
+      let syf = { name: "syf" };
+      let hhh = person.Myapply(syf, [1, 2, 3, 4]);
+      console.log(hhh);
+  </script>
+</body>
+</html>

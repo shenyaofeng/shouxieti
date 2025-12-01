@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Function.prototype.MyBind = function (ctx){
+        let arr = Array.from(arguments).slice(1);
+        let fn = this
+        return function A (){
+          let restarr = Array.from(arguments);
+          let allArr = arr.concat(restarr)
+          if(Object.getPrototypeOf(this) == A.prototype){
+            return new fn(...allArr)
+          }else{
+            return fn.call(ctx,...allArr)
+          }
+        }
+      }
+
+      function test (a,b,c){
+        console.log(this)
+        console.log(a,b,c)
+      }
+      const fc = test.MyBind('syf',1,2)
+      fc(3)
+    </script>
+  </body>
+</html>

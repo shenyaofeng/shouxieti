@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function curry(fn) {
+        const len = fn.length;
+        console.log(len)
+        console.log(fn)
+        function curried(...args) {
+          console.log(1)
+          console.log(args)
+          if (args.length >= len) {
+            return fn(...args);
+          } else {
+            return function (...moreAgrs) {
+              console.log(args)
+              console.log(moreAgrs)
+              return curried(...args, ...moreAgrs);
+            };
+          }
+        }
+        return curried();
+      }
+
+      function add(a, b) {
+        return a + b;
+      }
+
+      const curryAdd = curry(add);
+
+      console.log(curryAdd(1)(2));
+      console.log(curryAdd(1, 2));
+    </script>
+  </body>
+</html>

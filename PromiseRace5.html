@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    Promise.Myrace = function(proms){
+      return new Promise((resolve,reject)=>{
+        let len = proms.length;
+        if(len === 0){
+          return
+        }
+        for(let i =0;i<len;i++){
+          Promise.resolve(proms[i]).then((data)=>{
+            resolve(data);
+            return
+          }).catch((error)=>{
+            reject(error);
+            return
+          })
+        }
+      })
+    }
+    const p1 = new Promise((resolve,reject)=>{
+      setTimeout(()=>{
+        resolve('1000')
+      },1000)
+    })
+    const p2 = new Promise((resolve,reject)=>{
+      setTimeout(()=>{
+        resolve('2000')
+      },2000)
+    })
+    Promise.Myrace([p2,p1]).then((data)=>{
+      console.log(data)
+    }).catch((error)=>{
+      console.log(error)
+    })
+  </script>
+</body>
+</html>

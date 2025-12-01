@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function quickSort(nums) {
+        if (nums.length < 2) {
+          return nums;
+        }
+        const point = nums[0];
+        const small = [];
+        const mid = [];
+        const big = [];
+        for (let i = 0; i < nums.length; i++) {
+          if (point === nums[i]) {
+            mid.push(nums[i]);
+          } else if (point < nums[i]) {
+            big.push(nums[i]);
+          } else {
+            small.push(nums[i]);
+          }
+        }
+        return [...quickSort(small), ...mid, ...quickSort(big)];
+      }
+
+      console.log(
+        quickSort([
+          4124, 134, 32, 1, 312, 312, 31, 23, 123, 543, 56, 457, 58, 6, 654, 3,
+          4, 534321,
+        ])
+      );
+    </script>
+  </body>
+</html>

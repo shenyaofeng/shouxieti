@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // function buildTree(preorder, indexMap, index) {
+      //   if (index >= preorder.length) return null;
+      //   const node = { val: preorder[index], left: null, right: null };
+      //   const leftIndex = indexMap.get(index * 2 + 1);
+      //   if (leftIndex !== undefined) {
+      //     node.left = buildTree(preorder, indexMap, leftIndex);
+      //   }
+      //   const rightIndex = indexMap.get(index * 2 + 2);
+      //   if (rightIndex !== undefined) {
+      //     node.right = buildTree(preorder, indexMap, rightIndex);
+      //   }
+      //   return node;
+      // }
+      // function buildTree(preorder, indexMap, index) {
+      //   if (index >= preorder.length) {
+      //     return null;
+      //   }
+      //   const node = { val: preorder[index], left: null, right: null };
+      //   const leftIndex = indexMap.get(index * 2 + 1);
+      //   const rightIndex = indexMap.get(index * 2 + 2);
+      //   if (leftIndex !== undefined) {
+      //     node.left = buildTree(preorder, indexMap, leftIndex);
+      //   }
+      //   if (rightIndex !== undefined) {
+      //     node.right = buildTree(preorder, indexMap, rightIndex);
+      //   }
+      //   return node;
+      // }
+
+      function buildTree(preorder, indexMap, index) {
+        if (index >= preorder.length) {
+          return null;
+        }
+        const node = { val: preorder[index], left: null, right: null };
+        const leftIndex = indexMap.get(index * 2 + 1);
+        const rightIndex = indexMap.get(index * 2 + 2);
+        if (leftIndex !== undefined) {
+          node.left = buildTree(preorder, indexMap, leftIndex);
+        }
+        if (rightIndex !== undefined) {
+          node.right = buildTree(preorder, indexMap, rightIndex);
+        }
+        return node;
+      }
+
+      // // 辅助函数：计算每个节点在先序遍历数组中的位置索引
+      // function getIndexMap(preorder) {
+      //   const indexMap = new Map();
+      //   const stack = [];
+      //   let parentIndex = -1;
+      //   for (let i = 0; i < preorder.length; i++) {
+      //     indexMap.set(i, parentIndex + 1);
+      //     if (!stack.length || !stack[stack.length - 1].left) {
+      //       if (stack.length) {
+      //         stack[stack.length - 1].left = {
+      //           val: preorder[i],
+      //           left: null,
+      //           right: null,
+      //         };
+      //       }
+      //       stack.push({ val: preorder[i], left: null, right: null });
+      //     } else {
+      //       stack[stack.length - 1].right = {
+      //         val: preorder[i],
+      //         left: null,
+      //         right: null,
+      //       };
+      //       stack.pop(); // 弹出当前节点，因为它已经处理完了左右子节点
+      //     }
+      //     parentIndex = i;
+      //   }
+      //   return indexMap;
+      // }
+
+      function getIndexMap(preorder) {
+        const indexMap = new Map();
+        const stack = [];
+        let preventIndex = -1;
+        for (let i = 0; i < preorder.length; i++) {
+          indexMap.set(i, preventIndex + 1);
+          if (!stack.length || !stack[stack.length - 1].left) {
+            if (stack.length) {
+              stack[stack.length - 1].left = {
+                val: preorder[i],
+                left: null,
+                right: null,
+              };
+            }
+          } else {
+            stack[stack.length - 1].right = {
+              val: preorder[i],
+              left: null,
+              right: null,
+            };
+            stack.pop();
+          }
+          preventIndex = i;
+        }
+        return indexMap;
+      }
+      // 主函数：根据先序遍历数组生成层次遍历结果
+      // function levelOrder(preorder) {
+      //   const indexMap = getIndexMap(preorder);
+      //   const root = buildTree(preorder, indexMap, 0);
+      //   if (!root) return [];
+      //   const result = [];
+      //   const queue = [root];
+      //   while (queue.length > 0) {
+      //     const levelSize = queue.length;
+      //     const levelNodes = [];
+      //     for (let i = 0; i < levelSize; i++) {
+      //       const node = queue.shift();
+      //       levelNodes.push(node.val);
+      //       if (node.left) queue.push(node.left);
+      //       if (node.right) queue.push(node.right);
+      //     }
+      //     result.push(levelNodes);
+      //   }
+      //   return result;
+      // }
+
+      // function levelOrder(preOrder) {
+      //   const indexMap = getIndexMap(preOrder);
+      //   const root = buildTree(preOrder, indexMap, 0);
+
+      //   if (!root) {
+      //     return [];
+      //   }
+
+      //   const result = [];
+      //   const queue = [root];
+
+      //   while (queue.length > 0) {
+      //     const levelSize = queue.length;
+      //     const levelNodes = [];
+      //     for (let i = 0; i < levelSize; i++) {
+      //       const node = queue.shift();
+      //       levelNodes.push(node.val);
+      //       if (node.left) {
+      //         queue.push(node.left);
+      //       }
+      //       if (node.right) {
+      //         queue.push(node.right);
+      //       }
+      //     }
+      //     result.push(levelNodes);
+      //   }
+
+      //   return result;
+      // }
+
+      function levelorder(preorder) {
+        const indexMap = getIndexMap(preorder);
+        const root = buildTree(preorder, indexMap, 0);
+        if (!root) {
+          return [];
+        }
+
+        const result = [];
+        const queue = [root];
+
+        while (queue.length > 0) {
+          const levelSize = queue.length;
+          const levelNodes = [];
+          for (let i = 0; i < levelSize; i++) {
+            const node = queue.shift();
+            levelNodes.push(node.val);
+            if (node.left) {
+              queue.push(node.left);
+            }
+            if (node.right) {
+              queue.push(node.right);
+            }
+          }
+          result.push(levelNodes);
+        }
+        return result;
+      }
+
+      // function getIndexMap(preorder) {
+      //   const indexMap = new Map();
+      //   const stack = [{node:null,index:-1}]
+
+      //   for(let i =0;i<preorder.length;i++){
+      //     const {node,index} = stack[stack.length - 1];
+      //     indexMap.set(i,index + 1);
+      //     if(node === null){
+      //       stack.push({node:{val:preorder[i],left:null,rigth:null},index:i})
+      //     }else if(node !== node.left){
+      //       node.left = {val:preorder,left:null,right:null};
+      //       stack.push({node:ndoe.left,index:i})
+      //     }else if(node !== node.right){
+      //       node.right = {val:preorder[i],left:null,right:null}
+      //       stack.push({node:node.right,index:i})
+      //       stack.pop()
+      //     }else{
+      //       stack.pop()
+      //     }
+      //   }
+      //   return indexMap
+      // }
+
+      // 示例输入
+      const preorder = [1, 2, 3, 4, 5];
+      console.log(levelorder(preorder));
+    </script>
+  </body>
+</html>

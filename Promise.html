@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class MyPromise {
+        constructor(executor) {
+          this.state = "pending";
+          this.value = undefined;
+          this.reason = undefined;
+          this.onFulfilledCallbacks = [];
+          this.onRejectedCallbacks = [];
+          const resolve = (value) => {
+            if (this.state === "pending") {
+              this.state = "fulfilled";
+              this.value = value;
+              this.onFulfilledCallbacks.forEach((fn) => fn(value));
+            }
+          };
+          const reject = (reason) => {
+            if (this.state === "pending") {
+              this.state = "rejected";
+              this.reason = reason;
+              this.onRejectedCallbacks.forEach((fn) => fn(reason));
+            }
+          };
+          try {
+            executor(resolve, reject);
+          } catch (error) {
+            reject(error);
+          }
+        }
+        then(onFulfilled, onRejected) {
+          onFulfilled =
+            typeof onFulfilled === "function" ? onFulfilled : (value) => value;
+          onRejected =
+            typeof onRejected === "function"
+              ? onRejected
+              : (reason) => {
+                  throw reason;
+                };
+
+          return new MyPromise((resolve, reject) => {
+            const fulfilledCallback = () => {
+              try {
+                const result = onFulfilled(this.value);
+                resolve(result);
+              } catch (error) {
+                reject(error);
+              }
+            };
+
+            const rejectedCallback = () => {
+              try {
+                const result = onRejected(this.reason);
+                resolve(result);
+              } catch (error) {
+                reject(error);
+              }
+            };
+
+            if(this.state === 'fulfilled'){
+              setTimeout(fulfilledCallback,0)
+            }else if(this.state === 'rejected'){
+              setTimeout(rejectedCallback,0)
+            }else{
+              this.onFulfilledCallbacks.push(fulfilledCallback);
+              this.onRejectedCallbacks.push(rejectedCallback);
+            }
+          });
+        } 
+      }
+      new MyPromise((resolve,reject)=>{
+        setTimeout(()=>{
+          resolve("ChengGong")
+        },1000)
+      }).then(res => {
+        console.log(res)
+      })
+    </script>
+  </body>
+</html>

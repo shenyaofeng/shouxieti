@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      console.log(1);
+      // 修正空格问题
+      setTimeout(function () {
+        console.log(2);
+      }, 0);
+      const intervalId = setInterval(function () {
+        // 修正多余空格问题
+        console.log(3);
+      }, 0);
+      setTimeout(function () {
+        // 修正多余空格问题
+        console.log(10);
+        new Promise(function (resolve) {
+          // 修正多余空格问题
+          console.log(11);
+          resolve();
+        })
+          // 补全缺失的括号，调整代码结构
+          .then(function () {
+            console.log(12);
+          })
+          .then(function () {
+            console.log(13);
+            clearInterval(intervalId);
+          });
+      }, 0);
+      Promise.resolve()
+        .then(function () {
+          console.log(7);
+        }) // 修正括号错误
+        .then(function () {
+          // 补全缺失的括号
+          console.log(8);
+        });
+      console.log(9);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button>点击</button>
+    <script>
+      function print() {
+        console.log("点击了");
+      }
+      const btn = document.querySelector("button");
+      btn.addEventListener("click", throttle(print, 2000));
+      function throttle(fn, t) {
+        let currentTime = Date.now();
+        sign = true;
+        return function () {
+          const ctx = this;
+          const args = arguments;
+          let nowTime = Date.now();
+          if (sign || nowTime - currentTime >= t) {
+            fn.apply(ctx, args);
+            currentTime = Date.now();
+            sign = false;
+          }
+        };
+      }
+    </script>
+  </body>
+</html>

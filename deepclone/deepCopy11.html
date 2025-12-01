@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function deepCopy(value) {
+        const weakMap = new WeakMap(); // 修正拼写
+        function _deepCopy(value) {
+          if (
+            value === null ||
+            value === undefined ||
+            typeof value !== "object"
+          ) {
+            return value;
+          }
+          // 检查是否已拷贝过该原对象
+          if (weakMap.has(value)) {
+            return weakMap.get(value); // 返回对应的拷贝对象
+          }
+
+          let newObj = Array.isArray(value) ? [] : {};
+          weakMap.set(value, newObj); // 原对象为键，拷贝对象为值
+          for (const key in value) {
+            // 只拷贝自身可枚举属性（过滤原型链属性）
+            if (value.hasOwnProperty(key)) {
+              newObj[key] = _deepCopy(value[key]);
+            }
+          }
+          return newObj;
+        }
+        return _deepCopy(value); // 返回拷贝结果
+      }
+
+      const obj = {
+        a: 1,
+        b: {
+          c: 2,
+          d: 3,
+        },
+      };
+      const newObj = deepCopy(obj);
+      console.log(newObj === obj);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function curry(fn) {
+        let len = fn.length;
+        function _curry(...args) {
+          if (args.length >= len) {
+            return fn(...args);
+          } else {
+            return function (...restArgs) {
+              return _curry(...args, ...restArgs);
+            };
+          }
+        }
+        return _curry();
+      }
+
+      function add(a, b, c, d) {
+        console.log(a + b + c + d);
+      }
+      const fn = curry(add)
+      fn(1)(2)(3)(4)
+    </script>
+  </body>
+</html>

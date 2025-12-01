@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Function.prototype.myBind = function (ctx, ...arr) {
+        let fn = this;
+        return function A(...restArr) {
+          // 使用剩余参数语法更简洁
+          const allArr = arr.concat(restArr);
+          if (this instanceof A) {
+            // 当作为构造函数调用时，使用new调用原函数
+            return new fn(...allArr);
+          } else {
+            // 普通调用时，使用call绑定上下文并传递参数
+            return fn.call(ctx, ...allArr);
+          }
+        };
+      };
+
+      function User(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+
+      // 注意：这里应该先传name的位置，再传age
+      // 正确的预设应该是先留空name，预设age=18
+      const UserWithAge18 = User.myBind(null, 'syf');
+
+      // 现在传入的"李四"会作为name参数
+      const user = new UserWithAge18('18');
+      console.log(user); // { name: "李四", age: 18 }
+    </script>
+  </body>
+</html>

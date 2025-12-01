@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    class Eventemitter {
+      constructor (){
+        this.events = {}
+      }
+
+      //发布；
+      on(eventName,listener){
+        if(!this.events[eventName]){
+          this.events[eventName] = []
+        }
+        this.events[eventName].push(listener)
+      }
+      //取消
+      off(eventName,listener){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName] = this.events[eventName].filter(l => l !== listener)
+      }
+      //订阅
+      emit(eventName,...args){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName].forEach(listener => listener(...args))
+      }
+    }
+
+    const hhh = new Eventemitter()
+    hhh.on("message",(msg)=>{
+      console.log(msg);
+    })
+    hhh.emit("message","hhh1")
+  </script>
+</body>
+</html>

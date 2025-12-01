@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    Function.prototype.Mybind = function(ctx){
+      var args = Array.prototype.slice.call(arguments,1);
+      var fn = this;
+      return function A (){
+        var restArgs = Array.prototype.slice.call(arguments);
+        var allArgs = args.concat(restArgs);
+        if(Object.getPrototypeOf(this) === A.prototype){
+          return new fn(...allArgs)
+        }else{
+          return fn.apply(ctx,allArgs);
+        }
+      }
+    }
+
+    function person (a){
+      console.log(a,this.name)
+    }
+    let syf = {name:"syf"}
+    const result = person.Mybind(syf,"你好")
+
+    result()
+  </script>
+</body>
+</html>

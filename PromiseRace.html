@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Promise.race = function (args) {
+        return new Promise((resolve, reject) => {
+          for (let i = 0, len = args.length; i < len; i++) {
+            args[i].then(resolve, reject);
+          }
+        });
+      };
+      //测试
+      let p1 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve("成功");
+        }, 1000);
+      });
+      let p2 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          reject("失败");
+        }, 2000);
+      });
+      Promise.race([p1, p2]).then((values) => {
+          console.log("成功", values);
+        }).catch((e) => {
+          console.log("e", e);
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    Function.prototype.MyCall = function(ctx,...args){
+      ctx = ctx === null || ctx === undefined ? globalThis : Object(ctx);
+      var key = Symbol('temp');
+      Object.defineProperty(ctx,key,{
+        enumerable:false,
+        value:this
+      })
+      var result = ctx[key](...args);
+      delete ctx[key];
+      return result
+    }
+
+    function person(a,b){
+      console.log(this.name);
+      console.log(a,b)
+    }
+    const syf = {name : 'syf'};
+    person.MyCall(syf,2,3)
+  </script>
+</body>
+</html>

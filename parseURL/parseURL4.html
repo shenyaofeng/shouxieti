@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function parseURL(url) {
+        const result = {
+          protocol: "",
+          host: "",
+          port: "",
+          path: "",
+          query: "",
+          hash: "",
+        };
+        let protocolEnd = url.indexOf("://");
+        if (protocolEnd !== -1) {
+          result.protocol = url.substring(0, protocolEnd);
+          url = url.substring(protocolEnd + 3);
+        }
+        let hashStart = url.indexOf("#");
+        if (hashStart !== -1) {
+          result.hash = url.substring(hashStart + 1);
+          url = url.substring(0, hashStart);
+        }
+        let queryStart = url.indexOf("?");
+        if (queryStart !== -1) {
+          result.query = url.substring(queryStart + 1);
+          url = url.substring(0, queryStart);
+        }
+        let pathStart = url.indexOf("/");
+        if (pathStart !== -1) {
+          result.path = url.substring(pathStart + 1);
+          url = url.substring(0, pathStart);
+        }
+        let portStart = url.indexOf(":");
+        if (portStart !== -1) {
+          result.port = url.substring(portStart + 1);
+          url = url.substring(0, portStart);
+        }
+        result.host = url;
+        return result;
+      }
+      let url = "http://www.syf.com:8000/path/to?age=18#nihao";
+      console.log(parseURL(url));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    class EventEmitter{
+      constructor(){
+        this.events = {}
+      }
+      on(eventName,listener){
+        if(!this.events[eventName]){
+          this.events[eventName] = []
+        }
+        this.events[eventName].push(listener)
+      }
+      off(eventName,listener){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName] = this.events[eventName].filter(l => l !== listener)
+      }
+      emit(eventName,...args){
+        if(!this.events[eventName]){
+          return
+        }
+        this.events[eventName].forEach(listener=>listener(...args))
+      }
+    }
+    const eventEmitter = new EventEmitter()
+    eventEmitter.on("message",(mgs)=>{
+      console.log(`message:${mgs}`)
+    })
+    eventEmitter.emit('message','Hello,world')
+  </script>
+</body>
+</html>

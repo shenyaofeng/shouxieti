@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Function.prototype.MyApply = function (ctx, arr) {
+        ctx = ctx === null || ctx === undefined ? globalThis : Object(ctx);
+        var key = Symbol("temp");
+        Object.defineProperty(ctx, key, {
+          value: this,
+          enumerable: false,
+        });
+        console.log(ctx)
+        console.log(ctx[key])
+        let result = null;
+
+        if (!arr) {
+          result = ctx[key]();
+        } else {
+          result = ctx[key](...arr);
+        }
+
+        delete ctx[key];
+        return result;
+      };
+
+      function test (a,b){
+        console.log(this,a,b);
+      }
+
+      test.MyApply('syf',[1,2,3,4])
+
+      test.apply('syf',[1,2,3,4])
+    </script>
+  </body>
+</html>

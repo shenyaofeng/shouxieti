@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function flatten(arr, depth) {
+        const result = [];
+        for (let i = 0; i < arr.length; i++) {
+          if (Array.isArray(arr[i]) && depth > 0) {
+            result.push(...flatten(arr[i], depth - 1));
+          }else{
+            result.push(arr[i])
+          }
+        }
+        return result;
+      }
+      console.log(flatten([1, [2, [3, [4]]]], 1))
+    </script>
+  </body>
+</html>

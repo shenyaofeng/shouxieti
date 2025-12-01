@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function bubbleSort(arr) {
+        // 外层循环：控制排序的轮数，最多需要 arr.length - 1 轮
+        for (let i = 0; i < arr.length - 1; i++) {
+          // 标记本轮是否有交换发生
+          let swapped = false;
+          // j 的范围是 0 到 arr.length - 1 - i（因为每轮结束后，末尾的 i 个元素已经是有序的）
+          for (let j = i; j < arr.length - 1 - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+              [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+              swapped = true;
+            }
+          }
+          // 如果本轮没有发生交换，说明数组已经有序，提前退出
+          if (!swapped) {
+            break;
+          }
+        }
+        return arr;
+      }
+      console.log(bubbleSort([2, 1]));
+    </script>
+  </body>
+</html>

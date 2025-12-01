@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Promise.Myrace = function (proms) {
+        return new Promise((resolve, reject) => {
+          let len = proms.length;
+          for (let i = 0; i < len; i++) {
+            Promise.resolve(proms[i])
+              .then((data) => {
+                resolve(data);
+                return;
+              })
+              .catch((error) => {
+                reject(error);
+                return;
+              });
+          }
+        });
+      };
+      const p1 = new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+          resolve('成功')
+        },1000)
+      })
+      const p2 = new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+          reject('失败')
+        },10)
+      })
+      Promise.Myrace([p1,p2]).then((data)=>{
+        console.log(data)
+      }).catch((error)=>{
+        console.log(error)
+      })
+    </script>
+  </body>
+</html>

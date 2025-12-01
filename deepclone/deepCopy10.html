@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function deepCopy(value) {
+        const weekMap = new WeakMap();
+        function _deepCopy(value) {
+          if (
+            value === null ||
+            value === undefined ||
+            typeof value !== "object"
+          ) {
+            return value;
+          }
+          if (weekMap.has(value)) {
+            return weekMap.get(value);
+          }
+          const newObj = Array.isArray(value) ? [] : {};
+          weekMap.set(newObj, value);
+          for(const key in value){
+            newObj[key] = _deepCopy(value[key])
+          }
+          return newObj
+        }
+        return _deepCopy(value);
+      }
+
+      const obj = {
+        a:1,
+        b:{
+          c:2,
+          d:3
+        }
+      }
+      const newObj = deepCopy(obj);
+      console.log(newObj === obj);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function delay(time){
+        return new Promise(resolve => setTimeout(()=>{
+          resolve()
+        },time))
+      }
+
+      async function delayFunction(){
+        console.log('等待一秒');
+        await delay(1000);
+        console.log('一秒后输出');
+        return '操作完成'
+      }
+
+      delayFunction().then(result =>{
+        console.log(result);
+      })
+      // 创建一个返回 Promise 的延迟函数
+      // function delay(ms) {
+      //   return new Promise((resolve) => setTimeout(resolve, ms));
+      // }
+
+      // // 使用 async 函数来调用延迟函数并等待一秒
+      // async function delayedFunction() {
+      //   console.log("等待一秒...");
+      //   await delay(1000); // 等待 1000 毫秒（即一秒）
+      //   console.log("一秒后执行");
+      //   // 这里可以返回任何值，或者执行其他操作
+      //   return "操作完成";
+      // }
+
+      // // 调用 async 函数并处理返回的 Promise
+      // delayedFunction().then((result) => {
+      //   console.log(result); // 输出: 操作完成
+      // });
+    </script>
+  </body>
+</html>

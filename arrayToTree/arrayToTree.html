@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const array = [
+        { id: 1, name: "根节点", parentId: null },
+        { id: 2, name: "子节点1", parentId: 1 },
+        { id: 3, name: "子节点2", parentId: 1 },
+        { id: 4, name: "孙节点", parentId: 2 },
+      ];
+      const tree = arrayToTree(array);
+      console.log(tree);
+      function arrayToTree(array) {
+        const map = new Map();
+        const result = [];
+        array.forEach((item) => {
+          map.set(item.id, { ...item, children: [] });
+        });
+        array.forEach((item) => {
+          if(item.parentId !== null){
+            const parent = map.get(item.parentId)
+            if(parent){
+              parent.children.push(map.get(item.id))
+            }
+          }else{
+            result.push(map.get(item.id))
+          }
+        });
+        return result
+      }
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function bubbleSort(arr) {
+        for (let i = 0; i < arr.length - 1; i++) {
+          let swap = false;
+          for (let j = 0; j < arr.length - 1 - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+              [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+              swap = true;
+            }
+          }
+          if (!swap) {
+            break;
+          }
+        }
+        return arr;
+      }
+      console.log(bubbleSort([5,12,3,451,24,12,12,312,3,123,123,1,25,346,356,45,7568,6,212,31,2]));
+    </script>
+  </body>
+</html>

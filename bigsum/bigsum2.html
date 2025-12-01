@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function bigNumberSum (a,b){
+      let res = '';
+      let temp = 0;
+      a = a.split('');
+      b = b.split('');
+      while(a.length || b.length || temp){
+        temp += ~~a.pop() + ~~b.pop();
+        res = (temp % 10) + res;
+        temp = Math.floor(temp / 10);
+      }
+      return res.replace(/^0+/,'')
+    }
+    console.log(bigNumberSum(111131231232123213131321313212312312,12321313123131231312313131))
+  </script>
+</body>
+</html>

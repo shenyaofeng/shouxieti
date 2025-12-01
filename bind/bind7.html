@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      Function.prototype.MyBind = function (ctx) {
+        console.log(ctx)
+        // let arr = Array.prototype.slice.call(arguments,1)
+        let arr = Array.from(arguments).slice(1); //得到this指向的后面的参数
+        let fn = this; // 得到this指向的函数，谁掉用的MyBind
+        return function A() {
+          let restarr = Array.from(arguments);
+          let allArr = arr.concat(restarr);
+          if (Object.getPrototypeOf(this) == A.prototype) {
+            return new fn(...allArr);
+          } else {
+            return fn.call(ctx, ...allArr);
+          }
+        };
+      };
+
+      function test(a, b, c) {
+        console.log(a, b, c);
+        console.log(this);
+      }
+
+      const hh = test.MyBind("syf", 1);
+
+      console.log(new hh(2, 3));
+      console.log(hh(2, 3));
+
+      function test1(a, b, c) {
+        console.log(a, b, c);
+        console.log(this);
+      }
+      const hh1 = test1.bind("syf", 1);
+      const q1 = new hh1(2, 3);
+      console.log(q1);
+    </script>
+  </body>
+</html>

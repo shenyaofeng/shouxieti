@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function deepCopy(value) {
+        const weakMap = new WeakMap();
+        function _deepCopy(value) {
+          if (
+            value === undefined ||
+            value === null ||
+            typeof value !== "object"
+          ) {
+            return value;
+          }
+          if (weakMap.has(value)) {
+            return weakMap.get(value);
+          }
+          console.log(weakMap)
+          let newObj = Array.isArray(value) ? [] : {};
+          weakMap.set(value, newObj);
+          for (const key in value) {
+            if (value.hasOwnProperty(key)) {
+              newObj[key] = _deepCopy(value[key]);
+            }
+          }
+          return newObj
+        }
+        return _deepCopy(value);
+      }
+      const obj = {
+        a: 1,
+        b: {
+          c: 2,
+          d: 3,
+        },
+      };
+      const newObj = deepCopy(obj);
+      console.log(newObj === obj);
+    </script>
+  </body>
+</html>
